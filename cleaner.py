@@ -61,6 +61,7 @@ def callouts_to_quotes(html: str) -> str:
 
 
 def html_to_markdown(html: str) -> str:
+    """Convert HTML to Markdown, handling videos and callouts."""
     # Videos go first, because the sanitizer would delete iframes
     clean_html = nh3.clean(
         videos_to_links(html or ""),
@@ -79,6 +80,9 @@ def clean_article(article: dict) -> tuple[str, str]:
     """Return (filename, Markdown content) for one article. Writes nothing."""
     title = article.get("title") or "Untitled"
     url = article.get("html_url") or ""
+    body = (article.get("body") or "").strip()
+    if not body:
+        print(f"WARNING empty body: {title}")
     body_md = html_to_markdown(article.get("body") or "")
 
     content = f"# {title}\n\nArticle URL: {url}\n\n{body_md}\n"
