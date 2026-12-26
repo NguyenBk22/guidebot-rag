@@ -20,4 +20,4 @@ MAX_RETRIES = int(require_env("MAX_RETRIES", "3"))
 API_KEY = require_env("API_KEY")
 
 # Name of the Gemini File Search store
-STORE_DISPLAY_NAME = require_env("STORE_DISPLAY_NAME", "support-kb")
+STORE_DISPLAY_NAME = require_env("STORE_DISPLAY_NAME", "Helpbot_kb1")
