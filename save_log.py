@@ -9,6 +9,9 @@ VN_TZ = timezone(timedelta(hours=7))
 
 def save_log(counts, seconds):
     """Add this run's result to the top of the Gist."""
+    if not GIST_ID or not GITHUB_TOKEN:
+        print("GIST_ID or GITHUB_TOKEN not set, skipping gist upload")
+        return
     line = (f"{datetime.now(VN_TZ):%Y-%m-%d %H:%M:%S} (UTC+7) "
             f"added={counts['added']} updated={counts['updated']} "
             f"skipped={counts['skipped']} failed={counts['failed']} "
