@@ -4,6 +4,7 @@ import time
 
 from cleaner import clean_article
 from fetch_articles import fetch_articles
+from save_log import save_log
 from upload import upload_articles
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
@@ -42,6 +43,7 @@ def main():
     counts = upload_articles(local_records) 
     end = time.monotonic()
     print(f"Job completed at {datetime.now(VN_TZ):%Y-%m-%d %H:%M:%S} (UTC+7), took {end - start:.2f} seconds")
+    save_log(counts, end - start)
     if counts["failed"]:
         sys.exit(1)
 

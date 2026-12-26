@@ -21,3 +21,10 @@ API_KEY = require_env("API_KEY")
 
 # Name of the Gemini File Search store
 STORE_DISPLAY_NAME = require_env("STORE_DISPLAY_NAME", "Helpbot_kb1")
+
+# GitHub Gist where the daily job log is published
+GIST_ID = require_env("GIST_ID")
+GITHUB_TOKEN = require_env("GITHUB_TOKEN")
+
+# Model for chatbot
+MODEL = require_env("MODEL", "gemini-3.8-flash-lite")

@@ -3,10 +3,10 @@ import sys
 from google import genai
 from google.genai import types
 
-from config import API_KEY
+from config import API_KEY, MODEL
 from upload import get_store
 
-MODEL = "gemini-3.8-flash"
+
 
 SYSTEM_PROMPT = """You are OptiBot, the customer-support bot for OptiSigns.com.
 • Tone: helpful, factual, concise.
