@@ -3,17 +3,21 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-def require_env(name):
-    value = os.getenv(name)
+def require_env(name, default=None):
+    value = os.getenv(name) or default
     if not value:
-        raise ValueError(f"{name} is missing from .env")
+        raise ValueError(f"{name} is missing from environment")
     return value
 
+
 # Help Center articles endpoint
-ARTICLES_BASE_URL = require_env("ARTICLES_BASE_URL")
+ARTICLES_BASE_URL = require_env("ARTICLES_BASE_URL", "https://support.optisigns.com")
 
 # Max retries for fetch api
-MAX_RETRIES = int(require_env("MAX_RETRIES"))
+MAX_RETRIES = int(require_env("MAX_RETRIES", "3"))
 
 # Gemini API key for chatbot
-GEMINI_API_KEY = require_env("GEMINI_API_KEY")
+API_KEY = require_env("API_KEY")
+
+# Name of the Gemini File Search store
+STORE_DISPLAY_NAME = require_env("STORE_DISPLAY_NAME", "support-kb")
