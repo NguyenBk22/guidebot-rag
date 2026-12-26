@@ -1,0 +1,7 @@
+python-dotenv
+requests
+nh3
+beautifulsoup4
+markdownify
+python-slugify
+google-genai
