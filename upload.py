@@ -115,8 +115,8 @@ def upload_articles(local_records):
             print(f"ERROR {local_record['article_id']}: {exc}", flush=True)
             counts["failed"] += 1
 
-    print(f"RUN_SUMMARY added={counts['added']} updated={counts['updated']} "
-          f"skipped={counts['skipped']} failed={counts['failed']} "
+    print(f"RUN_SUMMARY: added={counts['added']}, updated={counts['updated']} "
+          f"skipped={counts['skipped']}, failed={counts['failed']} "
           f"files_embedded={counts['added'] + counts['updated']} "
           f"estimated_chunks={chunks}", flush=True)
     return counts
