@@ -41,8 +41,10 @@ Uses Gemini File Search whitespace chunking:
 
 ## Daily job logs
 
-[View daily job logs](https://gist.github.com/NguyenBk22/fb8de980dca718f5cb2a9d28e2951825)
+[View daily job logs](https://gist.github.com/NguyenBk22/afe27f1932d9c5b74f28921499111163)
 
 ## Sample answer
 
 ![Assistant answering "How do I add a YouTube video?"](screenshot/SanityTest.png)
+
+[Try the Assistant](https://ai.studio/apps/241a64b8-729b-419e-82f1-79d07574932a)
