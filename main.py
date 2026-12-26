@@ -1,15 +1,20 @@
-from pathlib import Path
 import sys
+import time
+
 
 from cleaner import clean_article
 from fetch_articles import fetch_articles
 from upload import upload_articles
+from pathlib import Path
+from datetime import datetime, timedelta, timezone
 
 
 OUTPUT_DIR = Path("articles")
-
+VN_TZ = timezone(timedelta(hours=7))
 
 def main():
+    start = time.monotonic()
+    print(f"Job started at {datetime.now(VN_TZ):%Y-%m-%d %H:%M:%S} (UTC+7)", flush=True)
     OUTPUT_DIR.mkdir(exist_ok=True)
     local_records = []
     skipped = 0
@@ -33,11 +38,10 @@ def main():
             "source_url": article.get("html_url") or "",
         })
 
-
-
-    print(f"Saved {len(local_records)} files, skipped {skipped} drafts")
     
     counts = upload_articles(local_records) 
+    end = time.monotonic()
+    print(f"Job completed at {datetime.now(VN_TZ):%Y-%m-%d %H:%M:%S} (UTC+7), took {end - start:.2f} seconds")
     if counts["failed"]:
         sys.exit(1)
 
